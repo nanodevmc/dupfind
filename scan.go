@@ -13,6 +13,9 @@ func scan(root string) (map[int64][]string, error) {
 			return err
 		}
 		if d.IsDir() {
+			if d.Name() == ".git" {
+				return filepath.SkipDir
+			}
 			return nil
 		}
 		info, err := d.Info()
@@ -20,10 +23,7 @@ func scan(root string) (map[int64][]string, error) {
 			return nil
 		}
 
-		// fmt.Println("Папка:", path, "размер:", info.Size())
 		result[info.Size()] = append(result[info.Size()], path)
-		// 3 вещи
-		// (map[int64][]string, error)
 		return nil
 	})
 
