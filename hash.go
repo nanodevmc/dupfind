@@ -22,22 +22,17 @@ func hashFile(path string) (string, error) {
 	return hex.EncodeToString(h.Sum(nil)), nil
 }
 
-func findDuplicates(bySize map[int64][]string) (map[string][]string, error) {
-	byHash := make(map[string][]string)
+func hashStart(path string) (string, error) {
+	f, err := os.Open(path)
+	if err != nil {
+		return "", err
+	}
+	defer f.Close()
 
-	for _, paths := range bySize {
-		if len(paths) < 2 {
-			continue
-		}
-
-		for _, path := range paths {
-			h1, err := hashFile(path)
-			if err != nil {
-				return nil, err
-			}
-			byHash[h1] = append(byHash[h1], path)
-		}
+	h := sha256.New()
+	if _, err := io.Copy(h, io.LimitReader(f, 64*1024)); err != nil {
+		return "", err
 	}
 
-	return byHash, nil
+	return hex.EncodeToString(h.Sum(nil)), nil
 }

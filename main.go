@@ -1,8 +1,11 @@
 package main
 
 import (
+	"cmp"
 	"fmt"
 	"os"
+	"slices"
+	"time"
 )
 
 func main() {
@@ -12,6 +15,7 @@ func main() {
 	}
 
 	root := os.Args[1]
+	start := time.Now()
 
 	files, err := scan(root)
 	if err != nil {
@@ -24,14 +28,16 @@ func main() {
 		count += len(paths)
 	}
 	fmt.Println("Проверено файлов:", count)
-	found := false
 
 	dups, err := findDuplicates(files)
 	if err != nil {
 		fmt.Println("ошибка:", err)
 		return
 	}
+
 	var wasted int64
+	var groups []Group
+	found := false
 
 	for _, paths := range dups {
 		if len(paths) > 1 {
@@ -42,12 +48,22 @@ func main() {
 			}
 			wasted += info.Size() * int64(len(paths)-1)
 			found = true
-			fmt.Println("Дубликаты:", paths, "Размер каждого", formatSize(info.Size()))
+			groups = append(groups, Group{paths: paths, size: info.Size()})
 		}
-	} // цикл закончился здесь
+	}
+
+	slices.SortFunc(groups, func(a, b Group) int {
+		return cmp.Compare(b.size, a.size)
+	})
+
+	for _, g := range groups {
+		fmt.Println("Дубликаты:", g.paths, "Размер каждого", formatSize(g.size))
+	}
+
 	if !found {
 		fmt.Println("Дубликаты отсутствуют")
 	} else {
-		fmt.Println("Размер удаляемых файлов:", formatSize(wasted))
+		fmt.Println("Можно освободить:", formatSize(wasted))
 	}
+	fmt.Println("Время:", time.Since(start))
 }
