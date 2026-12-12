@@ -1,0 +1,41 @@
+name: Test and run
+
+on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - 'README.MD'
+      - '.gitignore'
+
+jobs:
+  test_and_run_win:
+    runs-on: windows-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Go-lang
+        uses: actions/setup-go@v5
+        with:
+          go-version: '1.27.3'
+      - name: Build & Test
+        run: |
+          go mod tidy
+          go build .
+          go run . ..
+          
+  test_and_run_lin:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Go-lang
+        uses: actions/setup-go@v5
+        with:
+          go-version: '1.27.3'
+      - name: Build & Test
+        run: |
+          go mod tidy
+          go build .
+          go run . ..
