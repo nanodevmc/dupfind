@@ -13,7 +13,10 @@ type Group struct {
 func findDuplicates(bySize map[int64][]string) (map[string][]string, error) {
 	byHash := make(map[string][]string)
 
+	done := 0
 	for _, paths := range bySize {
+		done++
+		fmt.Printf("\rПроверено групп: %d из %d", done, len(bySize))
 		if len(paths) < 2 {
 			continue
 		}
@@ -28,7 +31,7 @@ func findDuplicates(bySize map[int64][]string) (map[string][]string, error) {
 			}
 		}
 	}
-
+	fmt.Println()
 	return byHash, nil
 }
 

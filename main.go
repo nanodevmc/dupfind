@@ -57,7 +57,13 @@ func main() {
 	})
 
 	for _, g := range groups {
-		fmt.Println("Дубликаты:", g.paths, "Размер каждого", formatSize(g.size))
+		fmt.Println(formatSize(g.size), "×", len(g.paths))
+
+		for _, path := range g.paths {
+			fmt.Println("   ", path)
+		}
+
+		// fmt.Println("Дубликаты:", g.paths, "Размер каждого", formatSize(g.size))
 	}
 
 	if !found {
