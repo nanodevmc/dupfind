@@ -9,8 +9,10 @@ import (
 )
 
 func main() {
+	version := "v0.1.0"
 	if len(os.Args) < 2 {
 		fmt.Println("использование: dupfind <папка>")
+		fmt.Println(version)
 		return
 	}
 

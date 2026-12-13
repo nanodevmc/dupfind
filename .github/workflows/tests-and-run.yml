@@ -23,6 +23,7 @@ jobs:
           go mod tidy
           go build .
           go run . ..
+          go test
           
   test_and_run_lin:
     runs-on: ubuntu-latest
@@ -39,3 +40,4 @@ jobs:
           go mod tidy
           go build .
           go run . ..
+          go test

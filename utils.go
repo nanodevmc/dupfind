@@ -10,6 +10,10 @@ func formatSize(bytes int64) string {
 		kb := float64(bytes) / 1024
 		return fmt.Sprintf("%.1f КБ", kb)
 	}
-	mb := float64(bytes) / 1024 / 1024
-	return fmt.Sprintf("%.1f МБ", mb)
+	if bytes < 1024*1024*1024 {
+		mb := float64(bytes) / 1024 / 1024
+		return fmt.Sprintf("%.1f МБ", mb)
+	}
+	gb := float64(bytes) / 1024 / 1024 / 1024
+	return fmt.Sprintf("%.1f ГБ", gb)
 }
